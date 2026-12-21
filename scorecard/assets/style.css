@@ -17,6 +17,7 @@
   --accent-fill: #1f4fa0;
   --sel: #f1f4fa;
   --hover: #f7f8fb;
+  --hl: #ffec8a;               /* highlighter yellow behind the totals */
   --rsi-pie-gap: var(--bg);
   --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   /* Three text sizes: the page title, each ask's title in the evidence pane, and everything else */
@@ -29,13 +30,13 @@
   :root:not([data-theme="light"]) {
     --ink: #e9e9ea; --bg: #17181a;
     --rule: #2c2e32; --rule-2: #45484e; --accent: #9db6e8; --accent-fill: #6f93d8;
-    --sel: #1f2633; --hover: #1c2029; color-scheme: dark;
+    --sel: #1f2633; --hover: #1c2029; --hl: #5c4c10; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --ink: #e9e9ea; --bg: #17181a;
   --rule: #2c2e32; --rule-2: #45484e; --accent: #9db6e8; --accent-fill: #6f93d8;
-  --sel: #1f2633; --hover: #1c2029; color-scheme: dark;
+  --sel: #1f2633; --hover: #1c2029; --hl: #5c4c10; color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -72,12 +73,14 @@ b, strong { font-weight: 600; }
 .sc-th-ask { padding-left: 10px !important; font-weight: 600; }
 .sc-th-hint { display: none; font-weight: 400; }
 .sc-explorer .sc-th-hint { display: block; }
-.sc-table thead .sc-th-lab { text-align: center; }
+/* Company columns: logos in one row at the top, names under them (Google DeepMind takes two lines) */
+.sc-table thead .sc-th-lab { text-align: center; vertical-align: top; }
 .sc-th-lab .rsi-logo { display: block; width: 19px; height: 19px; margin: 0 auto 4px; color: var(--ink); }
 .sc-labname { display: block; font-weight: 600; line-height: 1.15; }
 .sc-total th, .sc-total td { padding: 6px 6px; border-bottom: 1px solid var(--rule-2); vertical-align: middle; font-weight: 600; }
 .sc-total th { padding-left: 10px; }
 .sc-total td { text-align: center; }
+.sc-total-num { display: inline-block; padding: 1px 8px; border-radius: 3px; background: var(--hl); font-size: var(--fs-h2); line-height: 1.2; }   /* the totals: pane heading size, highlighted */
 .sc-group th { padding: 10px 6px 2px 10px; font-weight: 600; }
 .sc-row th, .sc-row td { border-bottom: 1px solid var(--rule); vertical-align: middle; transition: background-color .12s ease; }
 .sc-ask { padding: 8px 8px 8px 10px; box-shadow: inset 3px 0 0 transparent; }
